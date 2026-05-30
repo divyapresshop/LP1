@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PressHop® Enterprise — Field Operations Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A6EFF;
+  --blue-dark:#0A4FCC;
+  --blue-deeper:#0737A3;
+  --blue-light:#4D94FF;
+  --blue-pale:#E8F0FF;
+  --blue-bg:#F0F5FF;
+  --white:#FFFFFF;
+  --black:#0A0F1E;
+  --gray-50:#F7F8FC;
+  --gray-100:#EEF1F8;
+  --gray-200:#D8DEF0;
+  --gray-400:#9BA3BE;
+  --gray-600:#5C6480;
+  --yellow:#FFD93D;
+  --green:#22C55E;
+  --font-display:'Bricolage Grotesque',sans-serif;
+  --font-body:'Manrope',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--white);color:var(--black);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--gray-200)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-text{font-family:var(--font-display);font-weight:800;font-size:1.3rem;letter-spacing:-0.03em;color:var(--black)}
+.nav-logo-text span{color:var(--blue)}
+.nav-badge{background:var(--blue);color:var(--white);font-family:var(--font-body);font-weight:700;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.nav-trust{display:flex;align-items:center;gap:1.5rem}
+.nav-trust-item{font-size:0.78rem;color:var(--gray-600);display:flex;align-items:center;gap:5px}
+.nav-trust-item strong{color:var(--black);font-weight:700}
+.stars{color:var(--yellow);font-size:0.85rem}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:var(--white);font-family:var(--font-display);font-weight:700;font-size:0.88rem;padding:0.65rem 1.5rem;border-radius:100px;text-decoration:none;transition:all 0.2s;box-shadow:0 4px 16px rgba(26,110,255,0.35)}
+.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,110,255,0.45)}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(160deg,#0737A3 0%,#1A6EFF 45%,#4D94FF 100%);display:flex;flex-direction:column;justify-content:center;padding:9rem 3rem 5rem;position:relative;overflow:hidden}
+.hero-circles{position:absolute;inset:0;pointer-events:none}
+.hero-circle{position:absolute;border-radius:50%;background:rgba(255,255,255,0.06)}
+.hero-circle-1{width:600px;height:600px;top:-200px;right:-150px}
+.hero-circle-2{width:400px;height:400px;bottom:-100px;left:-100px;background:rgba(255,255,255,0.04)}
+.hero-circle-3{width:200px;height:200px;top:30%;right:20%;background:rgba(255,255,255,0.08)}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:0.4rem 1rem;font-size:0.78rem;font-weight:600;color:rgba(255,255,255,0.9);margin-bottom:1.75rem;width:fit-content;backdrop-filter:blur(8px)}
+.hero-tag-dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.8rem,5.5vw,5rem);line-height:1.05;letter-spacing:-0.03em;color:var(--white);max-width:850px;margin-bottom:1.5rem}
+.hero h1 .highlight{color:var(--yellow)}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,0.8);max-width:560px;margin-bottom:2.5rem;line-height:1.75;font-weight:400}
+.hero-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-hero-primary{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--blue);font-family:var(--font-display);font-weight:800;font-size:1rem;padding:1rem 2.25rem;border-radius:100px;text-decoration:none;transition:all 0.2s;box-shadow:0 8px 32px rgba(0,0,0,0.2)}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.btn-hero-secondary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);color:var(--white);font-family:var(--font-body);font-weight:500;font-size:0.95rem;padding:1rem 1.75rem;border-radius:100px;border:1px solid rgba(255,255,255,0.25);text-decoration:none;transition:all 0.2s;backdrop-filter:blur(8px)}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.2)}
+
+.hero-stats{display:flex;gap:0;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;width:fit-content;overflow:hidden}
+.hero-stat{padding:1.25rem 2rem;border-right:1px solid rgba(255,255,255,0.12)}
+.hero-stat:last-child{border-right:none}
+.hero-stat-num{font-family:var(--font-display);font-weight:800;font-size:1.75rem;letter-spacing:-0.03em;color:var(--white);line-height:1;margin-bottom:0.2rem}
+.hero-stat-num .accent{color:var(--yellow)}
+.hero-stat-label{font-size:0.72rem;color:rgba(255,255,255,0.65);font-weight:500;text-transform:uppercase;letter-spacing:0.06em}
+
+/* TOOLS STRIP */
+.tools-strip{background:var(--black);padding:1.5rem 3rem}
+.tools-inner{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap}
+.strip-label{font-family:var(--font-display);font-weight:700;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-400);margin-right:0.5rem;white-space:nowrap}
+.tool-out{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:100px;padding:0.3rem 0.85rem;font-size:0.78rem;color:var(--gray-400);text-decoration:line-through;text-decoration-color:rgba(255,80,80,0.7)}
+.strip-arr{font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--blue-light);margin:0 0.35rem}
+.tool-in{display:inline-flex;align-items:center;gap:5px;background:var(--blue);border-radius:100px;padding:0.3rem 1rem;font-size:0.78rem;font-weight:700;color:var(--white);font-family:var(--font-display)}
+
+/* SECTIONS */
+section{padding:5rem 3rem}
+.section-eyebrow{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:0.85rem}
+.section-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.5vw,3rem);letter-spacing:-0.03em;line-height:1.08;color:var(--black);margin-bottom:1rem;max-width:680px}
+.section-sub{font-size:1rem;color:var(--gray-600);max-width:520px;line-height:1.75;font-weight:400;margin-bottom:3rem}
+
+/* PROBLEMS */
+.problems{background:var(--white)}
+.problems-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.problem-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:16px;padding:2rem}
+.problem-card:first-child{border-top:3px solid var(--blue)}
+.prob-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.3rem}
+.prob-icon-1{background:rgba(239,68,68,0.1)}
+.prob-icon-2{background:rgba(245,158,11,0.1)}
+.prob-icon-3{background:rgba(26,110,255,0.1)}
+.problem-card h3{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;color:var(--black);margin-bottom:0.75rem}
+.problem-card p{font-size:0.875rem;color:var(--gray-600);line-height:1.7;font-weight:400}
+.problem-kicker{margin-top:0.85rem;font-size:0.8rem;font-weight:700;color:var(--blue)}
+
+.problems-footer{margin-top:2rem;background:var(--blue);border-radius:12px;padding:1.25rem 2rem;text-align:center;font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--white);letter-spacing:-0.01em}
+
+/* FEATURES */
+.features{background:var(--blue-bg)}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--gray-200);border-radius:20px;overflow:hidden;margin-top:3rem}
+.feat{background:var(--white);padding:2.25rem;display:flex;gap:1rem;align-items:flex-start}
+.feat-icon{width:44px;height:44px;border-radius:10px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-icon svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat-body h3{font-family:var(--font-display);font-weight:700;font-size:0.95rem;letter-spacing:-0.02em;color:var(--black);margin-bottom:0.4rem}
+.feat-body p{font-size:0.83rem;color:var(--gray-600);line-height:1.65;font-weight:400}
+
+/* QUOTE SECTION */
+.quote-section{background:var(--blue);padding:5rem 3rem}
+.quote-inner{max-width:780px;margin:0 auto;text-align:center}
+.quote-marks{font-family:var(--font-display);font-size:5rem;color:rgba(255,255,255,0.2);line-height:1;margin-bottom:-1rem}
+.quote-text{font-family:var(--font-display);font-weight:500;font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.5;letter-spacing:-0.02em;color:var(--white);margin-bottom:1.5rem}
+.quote-text em{font-style:normal;color:var(--yellow)}
+.quote-attr{font-size:0.83rem;color:rgba(255,255,255,0.6);font-weight:500}
+.quote-closer{margin-top:2rem;display:inline-block;background:var(--yellow);color:var(--black);font-family:var(--font-display);font-weight:800;font-size:1rem;padding:0.6rem 1.75rem;border-radius:100px;letter-spacing:-0.01em}
+
+/* COMPARISON */
+.comparison{background:var(--white)}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--gray-200);border-radius:20px;overflow:hidden;margin-top:3rem}
+.comp-col{padding:2.5rem}
+.comp-col.before{background:var(--gray-50)}
+.comp-col.after{background:var(--black)}
+.comp-label{font-family:var(--font-display);font-weight:700;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid}
+.comp-label.bef{color:var(--gray-400);border-color:var(--gray-200)}
+.comp-label.aft{color:var(--blue-light);border-color:rgba(77,148,255,0.2)}
+.comp-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:1rem}
+.ci-bad{width:20px;height:20px;border-radius:50%;background:rgba(239,68,68,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:#EF4444;margin-top:1px}
+.ci-good{width:20px;height:20px;border-radius:50%;background:rgba(26,110,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:var(--blue-light);margin-top:1px}
+.ct-bad{font-size:0.85rem;color:var(--gray-600);line-height:1.5}
+.ct-good{font-size:0.85rem;color:rgba(255,255,255,0.85);line-height:1.5}
+
+/* INTEGRATIONS */
+.integrations{background:var(--blue-bg)}
+.int-grid{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center;margin-top:3rem}
+.int-table{width:100%;border-collapse:collapse}
+.int-table tr{border-bottom:1px solid var(--gray-200)}
+.int-table tr:last-child{border-bottom:none}
+.int-table td{padding:0.9rem 0;font-size:0.875rem}
+.int-cat{font-family:var(--font-display);font-weight:700;color:var(--blue);font-size:0.85rem;width:140px}
+.int-tools{color:var(--gray-600)}
+.int-note{background:var(--blue);border-radius:12px;padding:1.5rem;color:var(--white);font-family:var(--font-display);font-weight:700;font-size:0.95rem;line-height:1.5;margin-top:1.5rem}
+.int-note span{color:var(--yellow)}
+
+/* SOCIAL PROOF */
+.proof{background:var(--white)}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
+.proof-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:16px;padding:2rem}
+.proof-qq{font-size:2rem;color:var(--blue);line-height:1;margin-bottom:0.5rem;font-family:serif}
+.proof-text{font-size:0.9rem;color:var(--black);line-height:1.7;margin-bottom:1rem;font-style:italic;font-weight:400}
+.proof-attr{font-size:0.75rem;color:var(--gray-400);font-weight:600;text-transform:uppercase;letter-spacing:0.06em}
+.proof-stat{background:var(--blue-pale);border:1px solid rgba(26,110,255,0.15);border-radius:16px;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0.5rem}
+.proof-big{font-family:var(--font-display);font-weight:800;font-size:3rem;letter-spacing:-0.04em;color:var(--blue);line-height:1}
+.proof-label{font-size:0.78rem;color:var(--gray-600);font-weight:500;line-height:1.4;max-width:140px}
+
+/* PRICING */
+.pricing{background:var(--black)}
+.pricing .section-title{color:var(--white)}
+.pricing .section-sub{color:var(--gray-400)}
+.pricing .section-eyebrow{color:var(--blue-light)}
+.price-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:2.5rem;max-width:640px;margin:0 auto;position:relative;overflow:hidden}
+.price-card::after{content:'Most Popular';position:absolute;top:1.5rem;right:1.5rem;background:var(--blue);color:var(--white);font-family:var(--font-display);font-weight:700;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.price-amount{display:flex;align-items:baseline;gap:4px;margin-bottom:0.25rem}
+.price-curr{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--gray-400)}
+.price-num{font-family:var(--font-display);font-weight:800;font-size:4.5rem;letter-spacing:-0.05em;color:var(--white);line-height:1}
+.price-per{font-size:0.9rem;color:var(--gray-400);font-weight:400}
+.price-min{font-size:0.82rem;color:var(--gray-600);margin-bottom:1.75rem}
+.price-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;margin-bottom:1.75rem}
+.price-tier{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0.6rem;text-align:center}
+.price-tier-seats{font-size:0.7rem;color:var(--gray-600);margin-bottom:2px}
+.price-tier-val{font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--white)}
+.price-feats{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.75rem;padding:1.5rem;background:rgba(255,255,255,0.03);border-radius:12px;border:1px solid rgba(255,255,255,0.05)}
+.pf{display:flex;align-items:center;gap:7px;font-size:0.8rem;color:rgba(255,255,255,0.7)}
+.pf-dot{width:6px;height:6px;border-radius:50%;background:var(--blue-light);flex-shrink:0}
+.price-saving{font-size:0.8rem;color:rgba(26,110,255,0.9);background:rgba(26,110,255,0.08);border:1px solid rgba(26,110,255,0.15);border-radius:8px;padding:0.75rem 1rem;margin-bottom:1.75rem;line-height:1.5}
+.price-saving strong{color:var(--blue-light)}
+.btn-book-demo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--blue);color:var(--white);font-family:var(--font-display);font-weight:800;font-size:1rem;padding:1rem;border-radius:100px;border:none;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(26,110,255,0.4);letter-spacing:-0.01em}
+.btn-book-demo:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 8px 32px rgba(26,110,255,0.5)}
+.price-note{text-align:center;font-size:0.75rem;color:var(--gray-600);margin-top:0.85rem}
+
+/* BOOKING */
+.booking{background:var(--blue-bg)}
+.booking-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.booking-left h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-0.03em;line-height:1.1;color:var(--black);margin-bottom:1rem}
+.booking-left p{font-size:0.95rem;color:var(--gray-600);line-height:1.75;font-weight:400;margin-bottom:2rem}
+.proof-points{display:flex;flex-direction:column;gap:0.7rem}
+.pp{display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--gray-600)}
+.pp-check{width:22px;height:22px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--white)}
+.booking-widget{background:var(--white);border:1px solid var(--gray-200);border-radius:20px;padding:2.25rem;box-shadow:0 8px 40px rgba(26,110,255,0.1)}
+.bw-title{font-family:var(--font-display);font-weight:800;font-size:1.1rem;letter-spacing:-0.02em;color:var(--black);margin-bottom:0.3rem}
+.bw-sub{font-size:0.8rem;color:var(--gray-400);margin-bottom:1.5rem}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem}
+.cal-month-name{font-family:var(--font-display);font-weight:700;font-size:0.9rem;color:var(--black)}
+.cal-navs{display:flex;gap:4px}
+.cal-navs button{width:28px;height:28px;border:1px solid var(--gray-200);border-radius:6px;background:transparent;cursor:pointer;color:var(--gray-600);font-size:0.9rem;display:flex;align-items:center;justify-content:center;transition:background 0.1s}
+.cal-navs button:hover{background:var(--gray-100)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:1.25rem}
+.cal-dl{text-align:center;font-size:0.63rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.05em;padding-bottom:5px}
+.cal-d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:0.8rem;cursor:pointer;transition:all 0.1s;color:var(--black)}
+.cal-d:hover:not(.empty):not(.past){background:var(--blue-pale);color:var(--blue)}
+.cal-d.past{color:var(--gray-200);cursor:default}
+.cal-d.available{font-weight:600}
+.cal-d.today{border:1.5px solid var(--blue);color:var(--blue)}
+.cal-d.selected{background:var(--blue);color:var(--white);font-weight:700}
+.cal-d.empty{cursor:default}
+.times-wrap{display:none;margin-bottom:1.25rem}
+.times-wrap.show{display:block}
+.times-label{font-size:0.72rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem}
+.times-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.time-btn{padding:0.5rem 0.25rem;border:1px solid var(--gray-200);border-radius:8px;text-align:center;font-size:0.77rem;font-weight:600;cursor:pointer;transition:all 0.15s;color:var(--black);background:var(--white);font-family:var(--font-body)}
+.time-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-pale)}
+.time-btn.sel{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.summary-pill{display:none;align-items:center;gap:7px;padding:0.6rem 0.9rem;background:var(--blue-pale);border-radius:8px;margin-bottom:1rem;font-size:0.79rem;color:var(--blue-dark);font-weight:600}
+.summary-pill.show{display:flex}
+.sp-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.bform{display:none;flex-direction:column;gap:0.6rem;margin-bottom:1rem}
+.bform.show{display:flex}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+.fi{width:100%;padding:0.65rem 0.9rem;border:1px solid var(--gray-200);border-radius:8px;font-family:var(--font-body);font-size:0.82rem;color:var(--black);background:var(--white);outline:none;transition:border-color 0.15s}
+.fi:focus{border-color:var(--blue)}
+.fi::placeholder{color:var(--gray-400)}
+.fsel{width:100%;padding:0.65rem 0.9rem;border:1px solid var(--gray-200);border-radius:8px;font-family:var(--font-body);font-size:0.82rem;color:var(--black);background:var(--white);outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239BA3BE' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:2rem}
+.btn-confirm{width:100%;padding:0.9rem;background:var(--blue);color:var(--white);font-family:var(--font-display);font-weight:800;font-size:0.92rem;border:none;border-radius:100px;cursor:pointer;transition:all 0.2s;letter-spacing:-0.01em;box-shadow:0 4px 16px rgba(26,110,255,0.3)}
+.btn-confirm:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.success-state{display:none;flex-direction:column;align-items:center;text-align:center;gap:0.85rem;padding:2rem 0}
+.success-state.show{display:flex}
+.success-ring{width:60px;height:60px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--white)}
+.success-h{font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--black)}
+.success-p{font-size:0.82rem;color:var(--gray-400);line-height:1.6;max-width:240px}
+
+/* CONTACT */
+.contact-bar{background:var(--white);border-top:1px solid var(--gray-200);padding:2.5rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.cb-left h3{font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--black);margin-bottom:0.2rem}
+.cb-left p{font-size:0.82rem;color:var(--gray-400)}
+.cf{display:flex;gap:0.5rem;flex-wrap:wrap}
+.ci2{padding:0.7rem 1rem;border:1px solid var(--gray-200);border-radius:100px;font-family:var(--font-body);font-size:0.82rem;color:var(--black);outline:none;min-width:200px;transition:border-color 0.15s}
+.ci2:focus{border-color:var(--blue)}
+.ci2::placeholder{color:var(--gray-400)}
+.btn-send{padding:0.7rem 1.5rem;background:var(--black);color:var(--white);font-family:var(--font-display);font-weight:700;font-size:0.82rem;border:none;border-radius:100px;cursor:pointer;transition:transform 0.15s}
+.btn-send:hover{transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:var(--black);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fl{font-family:var(--font-display);font-weight:800;font-size:0.95rem;color:var(--white)}
+.fl span{color:var(--blue-light)}
+.flinks{display:flex;gap:1.5rem}
+.flinks a{font-size:0.75rem;color:var(--gray-600);text-decoration:none;transition:color 0.15s}
+.flinks a:hover{color:var(--white)}
+.fr{font-size:0.72rem;color:var(--gray-600)}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-trust{display:none}
+  .hero{padding:7rem 1.5rem 4rem}
+  section{padding:3.5rem 1.5rem}
+  .tools-strip{padding:1.25rem 1.5rem}
+  .problems-grid,.features-grid,.comp-grid,.booking-layout{grid-template-columns:1fr}
+  .int-grid{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;width:100%}
+  .hero-stat{border-right:none;border-bottom:1px solid rgba(255,255,255,0.12)}
+  .hero-stat:last-child{border-bottom:none}
+  .contact-bar{flex-direction:column;align-items:flex-start;padding:2rem 1.5rem}
+  footer{padding:1.5rem;flex-direction:column;align-items:flex-start}
+  .form-row{grid-template-columns:1fr}
+  .price-tiers{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-text">Press<span>Hop</span>®</span>
+    <span class="nav-badge">Enterprise</span>
+  </a>
+  <div class="nav-trust">
+    <span class="nav-trust-item"><span class="stars">★★★★½</span> <strong>4.6</strong> on Trustpilot</span>
+    <span class="nav-trust-item">🇬🇧 Made in Britain</span>
+    <span class="nav-trust-item">Trusted by <strong>600+</strong> organisations</span>
+  </div>
+  <a href="#book" class="nav-cta">Book a Free Demo →</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-circles">
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+    <div class="hero-circle hero-circle-3"></div>
+  </div>
+  <div class="hero-tag"><span class="hero-tag-dot"></span> The Intelligent Field Operations Platform</div>
+  <h1>Your team + <span class="highlight">150,000</span> verified field workers. One platform.</h1>
+  <p class="hero-sub">An intelligent field operations and workforce management platform built for any business where work happens outside the office. Live tracking, instant task dispatch, safety alerts — all in one place.</p>
+  <div class="hero-actions">
+    <a href="#book" class="btn-hero-primary">Book a Free Demo →</a>
+    <a href="#features" class="btn-hero-secondary">See what's included</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num"><span class="accent">150K+</span></div><div class="hero-stat-label">Verified Hoppers</div></div>
+    <div class="hero-stat"><div class="hero-stat-num"><span class="accent">600+</span></div><div class="hero-stat-label">Organisations</div></div>
+    <div class="hero-stat"><div class="hero-stat-num"><span class="accent">6–7</span></div><div class="hero-stat-label">Tools replaced</div></div>
+    <div class="hero-stat"><div class="hero-stat-num"><span class="accent">1-tap</span></div><div class="hero-stat-label">SOS alerts</div></div>
+  </div>
+</section>
+
+<div class="tools-strip">
+  <div class="tools-inner">
+    <span class="strip-label">Replaces</span>
+    <span class="tool-out">WhatsApp</span>
+    <span class="tool-out">Slack</span>
+    <span class="tool-out">Teams</span>
+    <span class="tool-out">Spreadsheets</span>
+    <span class="tool-out">Emails</span>
+    <span class="tool-out">Phone calls</span>
+    <span class="strip-arr">→</span>
+    <span class="tool-in">PressHop® Enterprise</span>
+  </div>
+</div>
+
+<section class="problems">
+  <span class="section-eyebrow">The problem</span>
+  <h2 class="section-title">Running a modern field operation has never been harder.</h2>
+  <p class="section-sub">For most operations teams, this is just another Tuesday.</p>
+  <div class="problems-grid">
+    <div class="problem-card">
+      <div class="prob-icon prob-icon-1">⚡</div>
+      <h3>Too many tools. Utter chaos.</h3>
+      <p>WhatsApp. Slack. Emails. Text messages. Calendar. Zoom. Teams. Six to ten tools. Zero sync. Every job starts with chaos before it starts with work.</p>
+      <div class="problem-kicker">→ Response time decides who wins the contract</div>
+    </div>
+    <div class="problem-card">
+      <div class="prob-icon prob-icon-2">🛡️</div>
+      <h3>Zero safety for your field team.</h3>
+      <p>Your workers are in the field. Something goes wrong. Your plan is to wait for a WhatsApp message and hope they are okay. No SOS. No live location. Just hope.</p>
+      <div class="problem-kicker">→ Your field workers deserve better</div>
+    </div>
+    <div class="problem-card">
+      <div class="prob-icon prob-icon-3">👥</div>
+      <h3>Not enough people on the ground.</h3>
+      <p>A job comes in but your team cannot cover it. Your engineers are committed. Your subcontractors are on other sites. And the job needs doing right now.</p>
+      <div class="problem-kicker">→ 150,000+ verified Hoppers are already nearby</div>
+    </div>
+  </div>
+  <div class="problems-footer">For most operations teams — this is just another Tuesday. PressHop® was built specifically for this moment.</div>
+</section>
+
+<section class="features" id="features">
+  <span class="section-eyebrow">What's included</span>
+  <h2 class="section-title">One platform. Every operation.</h2>
+  <p class="section-sub">Everything your field operation needs — connected, live, and in one place.</p>
+  <div class="features-grid">
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></div>
+      <div class="feat-body"><h3>Live team & subcontractor tracking</h3><p>See every field worker on a live map in real time. Know who's where before you make a single call.</p></div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="feat-body"><h3>One-tap SOS & emergency alerts</h3><p>Workers in danger raise an alert in one tap. You're notified instantly with their exact location.</p></div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+      <div class="feat-body"><h3>Instant task assignment & live updates</h3><p>Assign jobs to your team or broadcast to 150,000+ Hoppers in seconds. Set deadline, location, brief — done.</p></div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div class="feat-body"><h3>Smart scheduling & team management</h3><p>Calendar view of all assignments. Track availability, manage shifts, monitor live and upcoming jobs.</p></div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <div class="feat-body"><h3>Messaging, calls & field communication</h3><p>One-to-one and group chat. Task-specific threads. Broadcast announcements. All in one inbox.</p></div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+      <div class="feat-body"><h3>AI-powered job completion & verification</h3><p>Every submission verified via timestamp, location data and AI moderation. Triple-checked before it reaches your dashboard.</p></div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="feat-body"><h3>Content upload, review & approvals</h3><p>Field workers submit job evidence directly through the app. You review, approve, and download in one click.</p></div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <div class="feat-body"><h3>Broadcast to 150,000+ Hoppers globally</h3><p>When the job is bigger than your headcount — switch on the network. Verified boots on the ground, anywhere, in minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="quote-inner">
+    <div class="quote-marks">"</div>
+    <p class="quote-text">I have never really said this out loud. But there have been nights staring at my phone not knowing if one of our field workers was okay. You send them out and then you just <em>wait. And hope.</em></p>
+    <div class="quote-attr">Senior Operations Manager, Regional Field Services Business, UK</div>
+    <div class="quote-closer">PressHop® Enterprise ends that feeling.</div>
+  </div>
+</section>
+
+<section class="comparison">
+  <span class="section-eyebrow">Before vs after</span>
+  <h2 class="section-title">What field operations look like today. And with PressHop.</h2>
+  <div class="comp-grid">
+    <div class="comp-col before">
+      <div class="comp-label bef">Without PressHop Enterprise</div>
+      <div class="comp-row"><span class="ci-bad">✕</span><span class="ct-bad">WhatsApp groups nobody checks for hours</span></div>
+      <div class="comp-row"><span class="ci-bad">✕</span><span class="ct-bad">Spreadsheets updated by one person, seen by nobody</span></div>
+      <div class="comp-row"><span class="ci-bad">✕</span><span class="ct-bad">No idea where field workers are without calling them</span></div>
+      <div class="comp-row"><span class="ci-bad">✕</span><span class="ct-bad">If a worker is in danger — they're expected to call the police</span></div>
+      <div class="comp-row"><span class="ci-bad">✕</span><span class="ct-bad">Job evidence arrives via email, WhatsApp, or not at all</span></div>
+      <div class="comp-row"><span class="ci-bad">✕</span><span class="ct-bad">£300–£400/month on tools that don't talk to each other</span></div>
+      <div class="comp-row"><span class="ci-bad">✕</span><span class="ct-bad">Team at capacity — job goes to a competitor</span></div>
+    </div>
+    <div class="comp-col after">
+      <div class="comp-label aft">With PressHop Enterprise</div>
+      <div class="comp-row"><span class="ci-good">✓</span><span class="ct-good">Task assigned — worker notified instantly, confirmed in seconds</span></div>
+      <div class="comp-row"><span class="ci-good">✓</span><span class="ct-good">Live calendar — everyone sees the same thing, always</span></div>
+      <div class="comp-row"><span class="ci-good">✓</span><span class="ct-good">Live map of every worker, every location, right now</span></div>
+      <div class="comp-row"><span class="ci-good">✓</span><span class="ct-good">One-tap SOS — manager notified immediately with exact location</span></div>
+      <div class="comp-row"><span class="ci-good">✓</span><span class="ct-good">Structured submissions with AI verification and full audit trail</span></div>
+      <div class="comp-row"><span class="ci-good">✓</span><span class="ct-good">One platform. One cost. Everything connected.</span></div>
+      <div class="comp-row"><span class="ci-good">✓</span><span class="ct-good">150,000+ verified Hoppers nearby — broadcast in seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="integrations">
+  <span class="section-eyebrow">Integrations</span>
+  <h2 class="section-title">One platform. Zero chaos. Hallelujah.</h2>
+  <p class="section-sub">PressHop Enterprise plugs into your existing tools instantly. No rip and replace. No IT headache.</p>
+  <div class="int-grid">
+    <div>
+      <table class="int-table">
+        <tr><td class="int-cat">Comms</td><td class="int-tools">WhatsApp · Slack · Google Meet · Zoom · Microsoft Teams</td></tr>
+        <tr><td class="int-cat">Workspace</td><td class="int-tools">Google Calendar · Google Drive · Gmail · Microsoft 365 · Outlook</td></tr>
+        <tr><td class="int-cat">Job Management</td><td class="int-tools">Brightspot · WordPress · Arc XP</td></tr>
+        <tr><td class="int-cat">Security & Auth</td><td class="int-tools">Google SSO · Microsoft SSO · Stripe</td></tr>
+      </table>
+      <div class="int-note">Already using these? <span>PressHop® connects in minutes.</span><br>No rip and replace. No IT headache. Easy Peasy.</div>
+    </div>
+    <div>
+      <div class="proof-points" style="margin-top:0">
+        <div class="pp"><span class="pp-check">✓</span>Connects to your current tools — not a replacement for day one</div>
+        <div class="pp"><span class="pp-check">✓</span>Your team keeps using what they know while PressHop becomes the hub</div>
+        <div class="pp"><span class="pp-check">✓</span>CMS integration with role-based access controls</div>
+        <div class="pp"><span class="pp-check">✓</span>Full API available for custom integrations</div>
+        <div class="pp"><span class="pp-check">✓</span>Set up in minutes — live within the same day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <span class="section-eyebrow">Social proof</span>
+  <h2 class="section-title">600+ organisations trust PressHop®. And you?</h2>
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-qq">"</div>
+      <p class="proof-text">Juggling Teams, WhatsApp and everything else is a hassle. One platform that brings it all together would just make life easier.</p>
+      <div class="proof-attr">Operations Director, Regional Field Services Business, UK</div>
+    </div>
+    <div class="proof-stat">
+      <div class="proof-big">600+</div>
+      <div class="proof-label">organisations already trust PressHop®</div>
+    </div>
+    <div class="proof-card">
+      <div class="proof-qq">"</div>
+      <p class="proof-text">Honestly I sometimes forget the subcontractor exists until a job comes in near them. Knowing where they are and being able to reach them instantly would genuinely change how I work.</p>
+      <div class="proof-attr">Service Delivery Manager, FM Company, UK</div>
+    </div>
+    <div class="proof-stat">
+      <div class="proof-big">150K+</div>
+      <div class="proof-label">verified Hoppers ready to take jobs in minutes</div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <span class="section-eyebrow">Pricing</span>
+  <h2 class="section-title">Smart plans for smarter operations.</h2>
+  <p class="section-sub">Transparent pricing. 30-day exit option. No questions asked.</p>
+  <div class="price-card">
+    <div class="price-amount">
+      <span class="price-curr">£</span>
+      <span class="price-num">49</span>
+      <span class="price-per">/ seat / month</span>
+    </div>
+    <div class="price-min">Minimum 10 seats — from £490/month. Volume pricing below.</div>
+    <div class="price-tiers">
+      <div class="price-tier"><div class="price-tier-seats">10–49 seats</div><div class="price-tier-val">£49</div></div>
+      <div class="price-tier"><div class="price-tier-seats">50–499 seats</div><div class="price-tier-val">£39</div></div>
+      <div class="price-tier"><div class="price-tier-seats">500–999 seats</div><div class="price-tier-val">£29</div></div>
+      <div class="price-tier"><div class="price-tier-seats">1,000+ seats</div><div class="price-tier-val">£19</div></div>
+    </div>
+    <div class="price-feats">
+      <div class="pf"><span class="pf-dot"></span>Live team tracking</div>
+      <div class="pf"><span class="pf-dot"></span>SOS & safety alerts</div>
+      <div class="pf"><span class="pf-dot"></span>Instant task assignment</div>
+      <div class="pf"><span class="pf-dot"></span>Real-time messaging</div>
+      <div class="pf"><span class="pf-dot"></span>Job completion workflow</div>
+      <div class="pf"><span class="pf-dot"></span>Calendar scheduling</div>
+      <div class="pf"><span class="pf-dot"></span>CMS & tool integrations</div>
+      <div class="pf"><span class="pf-dot"></span>150K+ Hopper network</div>
+      <div class="pf"><span class="pf-dot"></span>AI verification</div>
+      <div class="pf"><span class="pf-dot"></span>Role-based access</div>
+    </div>
+    <div class="price-saving">Teams replacing Slack, Teams, WhatsApp Business & Google Workspace typically save <strong>£300–£400/month</strong> in tool costs alone — before you factor in the hours saved.</div>
+    <button class="btn-book-demo" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book a Free Demo — See it in 30 minutes →</button>
+    <div class="price-note">No setup fees · 30-day exit option · No questions asked</div>
+  </div>
+</section>
+
+<section class="booking" id="book">
+  <div class="booking-layout">
+    <div class="booking-left">
+      <span class="section-eyebrow">Book a demo</span>
+      <h2>Give us 30 minutes. We will change your operation.</h2>
+      <p>See how PressHop transforms the way your field operation runs. From live worker tracking and job dispatch to safety alerts and verified job completion. No pitch deck. No pressure.</p>
+      <div class="proof-points">
+        <div class="pp"><span class="pp-check">✓</span>30-minute live walkthrough — tailored to your industry</div>
+        <div class="pp"><span class="pp-check">✓</span>See the live tracking, SOS alerts, and task dispatch in action</div>
+        <div class="pp"><span class="pp-check">✓</span>Direct Q&A with the PressHop product team</div>
+        <div class="pp"><span class="pp-check">✓</span>No obligation — cancel anytime</div>
+        <div class="pp"><span class="pp-check">✓</span>Trusted by 600+ organisations across UK, India & USA</div>
+      </div>
+    </div>
+    <div class="booking-widget">
+      <div id="bw-main">
+        <div class="bw-title">Book your free demo</div>
+        <div class="bw-sub">Select a date and time — we'll confirm within minutes</div>
+        <div class="cal-head">
+          <span class="cal-month-name" id="mlabel">June 2026</span>
+          <div class="cal-navs">
+            <button onclick="cm(-1)">‹</button>
+            <button onclick="cm(1)">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="cgrid"></div>
+        <div class="summary-pill" id="spill"><span class="sp-dot"></span><span id="stext"></span></div>
+        <div class="times-wrap" id="twrap">
+          <div class="times-label">Available times (GMT)</div>
+          <div class="times-grid" id="tgrid"></div>
+        </div>
+        <div class="bform" id="bform">
+          <div class="form-row">
+            <input class="fi" type="text" placeholder="First name" id="fn">
+            <input class="fi" type="text" placeholder="Last name" id="ln">
+          </div>
+          <input class="fi" type="email" placeholder="Work email" id="em">
+          <input class="fi" type="text" placeholder="Company name" id="co">
+          <select class="fsel" id="ind">
+            <option value="">Your industry</option>
+            <option>Facilities Management</option>
+            <option>Construction & Infrastructure</option>
+            <option>Logistics & Fleet</option>
+            <option>Home Healthcare</option>
+            <option>Telecoms Infrastructure</option>
+            <option>Field Service Maintenance</option>
+            <option>Insurance Field Ops</option>
+            <option>Journalism & Media</option>
+            <option>Other</option>
+          </select>
+          <button class="btn-confirm" onclick="confirm()">Confirm my demo →</button>
+        </div>
+      </div>
+      <div class="success-state" id="sstate">
+        <div class="success-ring">✓</div>
+        <div class="success-h">Demo booked.</div>
+        <p class="success-p" id="sdetail">Check your email for confirmation and calendar invite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-bar">
+  <div class="cb-left">
+    <h3>Not ready to book yet?</h3>
+    <p>Send us a message — we'll get back within one business day.</p>
+  </div>
+  <form class="cf" onsubmit="sc(event)">
+    <input type="email" class="ci2" placeholder="Your work email" required>
+    <input type="text" class="ci2" placeholder="Your question (optional)">
+    <button type="submit" class="btn-send">Send →</button>
+  </form>
+</div>
+
+<footer>
+  <div class="fl">Press<span>Hop</span>® Enterprise</div>
+  <div class="flinks">
+    <a href="#">presshop.com</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+  <div class="fr">© 2026 PressHop. All rights reserved.</div>
+</footer>
+
+<script>
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const TIMES=['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','2:00 PM','2:30 PM','3:00 PM','3:30 PM','4:00 PM','4:30 PM'];
+let cy=2026,cm2=5,sd=null,st=null;
+function cm(d){cm2+=d;if(cm2>11){cm2=0;cy++}if(cm2<0){cm2=11;cy--}renderCal();reset()}
+function renderCal(){
+  document.getElementById('mlabel').textContent=MONTHS[cm2]+' '+cy;
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  DAYS.forEach(d=>{const e=document.createElement('div');e.className='cal-dl';e.textContent=d;g.appendChild(e)});
+  const first=new Date(cy,cm2,1);let start=first.getDay()-1;if(start<0)start=6;
+  const dim=new Date(cy,cm2+1,0).getDate();const today=new Date();
+  for(let i=0;i<start;i++){const e=document.createElement('div');e.className='cal-d empty';g.appendChild(e)}
+  for(let d=1;d<=dim;d++){
+    const e=document.createElement('div');const dt=new Date(cy,cm2,d);const dow=dt.getDay();
+    const past=dt<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const wknd=dow===0||dow===6;const isT=dt.toDateString()===today.toDateString();
+    const isSel=sd&&sd.getDate()===d&&sd.getMonth()===cm2&&sd.getFullYear()===cy;
+    e.className='cal-d'+(past||wknd?' past':' available')+(isT?' today':'')+(isSel?' selected':'');
+    e.textContent=d;if(!past&&!wknd)e.onclick=()=>selDate(new Date(cy,cm2,d));g.appendChild(e)
+  }
+}
+function selDate(d){sd=d;st=null;renderCal();
+  const opts={weekday:'long',month:'long',day:'numeric'};
+  document.getElementById('stext').textContent=d.toLocaleDateString('en-GB',opts);
+  document.getElementById('spill').classList.add('show');
+  renderTimes();document.getElementById('bform').classList.remove('show')
+}
+function renderTimes(){
+  const g=document.getElementById('tgrid');g.innerHTML='';
+  const avail=TIMES.filter(()=>Math.random()>0.25);
+  avail.forEach(t=>{const e=document.createElement('button');e.type='button';e.className='time-btn'+(t===st?' sel':'');e.textContent=t;e.onclick=()=>selTime(t);g.appendChild(e)});
+  document.getElementById('twrap').classList.add('show')
+}
+function selTime(t){st=t;document.querySelectorAll('.time-btn').forEach(e=>e.classList.toggle('sel',e.textContent===t));
+  const opts={weekday:'long',month:'long',day:'numeric'};
+  document.getElementById('stext').textContent=sd.toLocaleDateString('en-GB',opts)+' at '+t;
+  document.getElementById('bform').classList.add('show')
+}
+function reset(){sd=null;st=null;document.getElementById('twrap').classList.remove('show');document.getElementById('bform').classList.remove('show');document.getElementById('spill').classList.remove('show')}
+function confirm(){
+  const fn=document.getElementById('fn').value,em=document.getElementById('em').value;
+  if(!fn||!em||!sd||!st){alert('Please fill in your name, email, and select a time.');return}
+  document.getElementById('bw-main').style.display='none';
+  const opts={weekday:'long',month:'long',day:'numeric'};
+  document.getElementById('sdetail').textContent='Your demo is confirmed for '+sd.toLocaleDateString('en-GB',opts)+' at '+st+'. Check your email for the calendar invite.';
+  document.getElementById('sstate').classList.add('show')
+}
+function sc(e){e.preventDefault();const b=e.target.querySelector('button');b.textContent='Sent ✓';b.style.background='#22C55E';b.disabled=true}
+renderCal();
+</script>
+</body>
+</html>
